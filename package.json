@@ -1,0 +1,15 @@
+{
+  "name": "@hydra-mesh/workload-scheduler",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "npm run test:unit && npm run test:scheduler-replay",
+    "test:unit": "node --test tests/scheduler.test.mjs",
+    "test:scheduler": "node scripts/scheduler-live.mjs && node scripts/scheduler-summary.mjs",
+    "test:scheduler-replay": "node scripts/scheduler-replay.mjs"
+  },
+  "devDependencies": {
+    "@hydra-mesh/device-profiler": "git+https://github.com/hydra-mesh/device-profiler.git#e4cc722a24fe17f933b9f168d3f0cfff53259ab2",
+    "@playwright/test": "1.66.1"
+  }
+}

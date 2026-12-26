@@ -1,0 +1,16 @@
+name: Test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  scheduler:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm test
+      - run: cmp results/scheduler-replay.json reports/scheduler-replay.json
+      - run: python3 results/vergelijk.py | diff - results/resultaten.txt
